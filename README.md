@@ -41,3 +41,5 @@ Les formulaires Contact et newsletter ouvrent l’application e-mail du visiteur
 ## Déploiement et sécurité
 
 Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (ou `NEXT_PUBLIC_SUPABASE_ANON_KEY`) et `NEXT_PUBLIC_SITE_URL` dans les variables d’environnement de l’hébergeur. La clé publique anon/publishable est protégée par les politiques RLS ; ne configure jamais la clé `service_role` dans le code client ou les variables `NEXT_PUBLIC_*`. Active HTTPS en production.
+
+La commande `npm run build` utilise Webpack pour rester compatible avec les hébergeurs Linux qui ne peuvent pas charger le binaire natif Turbopack/SWC. Si l’hébergeur échoue encore sur une version GLIBC manquante, son système Linux doit être mis à niveau ; ce réglage ne peut pas être corrigé depuis le code du site.

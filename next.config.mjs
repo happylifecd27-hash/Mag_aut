@@ -1,11 +1,9 @@
-import type { NextConfig } from "next";
-
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseStoragePattern = supabaseUrl
   ? (() => {
       const url = new URL(supabaseUrl);
       return {
-        protocol: url.protocol.slice(0, -1) as "http" | "https",
+        protocol: url.protocol.slice(0, -1),
         hostname: url.hostname,
         pathname: "/storage/v1/object/public/autumn-media/**",
         ...(url.port ? { port: url.port } : {}),
@@ -13,7 +11,8 @@ const supabaseStoragePattern = supabaseUrl
     })()
   : null;
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
