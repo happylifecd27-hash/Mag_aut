@@ -1,24 +1,31 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [
-    { href: "/", label: "Accueil" },
-    { href: "/galerie", label: "Galerie" },
-    { href: "/about", label: "À propos" },
+    { href: "/#stories", label: "Stories" },
+    { href: "/galerie", label: "Gallery" },
+    { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];
 
   return (
     <header className="site-header">
-      <Link className="wordmark" href="/" aria-label="Autumn, accueil">
-        <span>AUTUMN</span>
-        <small>MAGAZINE · PARIS</small>
+      <Link className="wordmark" href="/" aria-label="Autumn Glamour Magazine — Dubai and Paris">
+        <Image
+          className="wordmark-image"
+          src="/autumn-logo.png"
+          alt="Autumn Glamour Magazine"
+          width={768}
+          height={768}
+          loading="eager"
+        />
       </Link>
-      <nav className="main-nav" aria-label="Navigation principale">
+      <nav className="main-nav" aria-label="Main navigation">
         {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
       </nav>
       <div className="mobile-navigation" onKeyDown={(event) => {
@@ -27,7 +34,7 @@ export function SiteHeader() {
         <button
           className="mobile-menu-toggle"
           type="button"
-          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu-panel"
           onClick={() => setMenuOpen((open) => !open)}
@@ -37,7 +44,7 @@ export function SiteHeader() {
           <span />
         </button>
         {menuOpen && (
-          <nav className="mobile-menu-panel" id="mobile-menu-panel" aria-label="Navigation mobile">
+          <nav className="mobile-menu-panel" id="mobile-menu-panel" aria-label="Mobile navigation">
             {links.map((link) => (
               <Link href={link.href} key={link.href} onClick={() => setMenuOpen(false)}>
                 {link.label}
@@ -46,7 +53,7 @@ export function SiteHeader() {
           </nav>
         )}
       </div>
-      <Link className="header-note" href="/contact">Nous écrire <span>↗</span></Link>
+      <Link className="header-note" href="/contact">Dubai <span>·</span> Paris</Link>
     </header>
   );
 }

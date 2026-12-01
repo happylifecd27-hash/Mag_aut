@@ -24,17 +24,17 @@ async function clearSupabaseSession(supabase: Awaited<ReturnType<typeof createSu
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) {
-    return NextResponse.json({ error: "Requête non autorisée." }, { status: 403 });
+    return NextResponse.json({ error: "Unauthorized request." }, { status: 403 });
   }
   if (Number(request.headers.get("content-length") ?? 0) > 4096) {
-    return NextResponse.json({ error: "Requête trop volumineuse." }, { status: 413 });
+    return NextResponse.json({ error: "Request is too large." }, { status: 413 });
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
   if (
     typeof body !== "object" ||
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     body.email.length > 254 ||
     body.password.length > 1024
   ) {
-    return NextResponse.json({ error: "Adresse e-mail ou mot de passe invalide." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid email address or password." }, { status: 400 });
   }
 
   const email = body.email.trim().toLowerCase();
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
   const current = attempts.get(key);
   if (current && current.resetAt > now && current.count >= maxAttempts) {
     return NextResponse.json(
-      { error: "Trop de tentatives. Réessaie dans quelques minutes." },
+      { error: "Too many attempts. Try again in a few minutes." },
       { status: 429 },
     );
   }
@@ -69,17 +69,17 @@ export async function POST(request: Request) {
     if (authError.status && authError.status < 500) {
       recordFailedAttempt(key);
       return NextResponse.json(
-        { error: "Adresse e-mail ou mot de passe incorrect." },
+        { error: "Incorrect email address or password." },
         { status: 401 },
       );
     }
     console.error("Could not sign in with Supabase:", authError);
-    return NextResponse.json({ error: "Le service de connexion est indisponible." }, { status: 503 });
+    return NextResponse.json({ error: "The sign-in service is unavailable." }, { status: 503 });
   }
   if (!authData.user) {
     recordFailedAttempt(key);
     return NextResponse.json(
-      { error: "Adresse e-mail ou mot de passe incorrect." },
+      { error: "Incorrect email address or password." },
       { status: 401 },
     );
   }
@@ -92,11 +92,11 @@ export async function POST(request: Request) {
   if (adminError) {
     await clearSupabaseSession(supabase);
     console.error("Could not verify the Supabase administrator role:", adminError);
-    return NextResponse.json({ error: "La vérification du compte a échoué." }, { status: 503 });
+    return NextResponse.json({ error: "Unable to verify the account." }, { status: 503 });
   }
   if (!admin) {
     await clearSupabaseSession(supabase);
-    return NextResponse.json({ error: "Ce compte n’a pas les droits d’administration." }, { status: 403 });
+    return NextResponse.json({ error: "This account does not have administrator access." }, { status: 403 });
   }
 
   attempts.delete(key);

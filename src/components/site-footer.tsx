@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { NewsletterForm } from "@/components/newsletter-form";
 
 const instagramUrl = "https://www.instagram.com/autumnglamour_mag/";
@@ -8,29 +9,30 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <Link className="footer-wordmark" href="/">AUTUMN<span>®</span></Link>
-          <p>Un regard libre sur la mode, la culture et celles et ceux qui les font vivre.</p>
+          <Link className="footer-wordmark" href="/" aria-label="Autumn Glamour Magazine home">
+            <Image src="/autumn-logo.png" alt="Autumn Glamour Magazine" width={768} height={768} />
+          </Link>
+          <p>An independent editorial voice across fashion, culture and the people shaping what comes next.</p>
         </div>
-        <nav className="footer-column" aria-label="Navigation de pied de page">
-          <h2 className="footer-heading">Menu</h2>
+        <nav className="footer-column" aria-label="Footer navigation">
+          <h2 className="footer-heading">Explore</h2>
           <ul className="footer-links">
-            <li><Link href="/">Accueil</Link></li>
-            <li><Link href="/#stories">Le magazine</Link></li>
-            <li><Link href="/galerie">La galerie</Link></li>
-            <li><Link href="/about">À propos</Link></li>
+            <li><Link href="/#stories">Stories</Link></li>
+            <li><Link href="/galerie">Gallery</Link></li>
+            <li><Link href="/about">About</Link></li>
             <li><Link href="/contact">Contact</Link></li>
           </ul>
         </nav>
         <div className="footer-column">
-          <h2 className="footer-heading">Nous contacter</h2>
+          <h2 className="footer-heading">Contact</h2>
           <ul className="footer-links">
             <li><a href="mailto:autumntv@outlook.be">autumntv@outlook.be</a></li>
             <li><a href="tel:+971589379782">+971 58 937 9782</a></li>
-            <li><Link href="/contact#visit">Sharjah, Émirats arabes unis</Link></li>
+            <li><Link href="/contact#visit">Sharjah, United Arab Emirates</Link></li>
           </ul>
         </div>
         <div className="footer-column">
-          <h2 className="footer-heading">Réseaux</h2>
+          <h2 className="footer-heading">Follow</h2>
           <ul className="footer-links">
             <li>
               <a href={instagramUrl} target="_blank" rel="noreferrer">
@@ -39,16 +41,16 @@ export function SiteFooter() {
             </li>
           </ul>
         </div>
-        <div className="footer-column footer-newsletter">
-          <h2 className="footer-heading">La lettre Autumn</h2>
-          <p>Une sélection d’histoires et d’images, de temps en temps.</p>
+        <div className="footer-column footer-newsletter" id="newsletter">
+          <h2 className="footer-heading">The Autumn Dispatch</h2>
+          <p>Stories, images and ideas from Dubai and Paris, occasionally.</p>
           <NewsletterForm />
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} AUTUMN GLAMOUR MAGAZINE. Tous droits réservés.</p>
+        <p>© {new Date().getFullYear()} AUTUMN GLAMOUR MAGAZINE. All rights reserved.</p>
         <a href="https://wa.me/243977250567" target="_blank" rel="noopener noreferrer">
-          Fait par jo_crt
+          Made by jo_crt
         </a>
       </div>
     </footer>

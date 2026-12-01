@@ -7,29 +7,29 @@ export const metadata: Metadata = {
       (process.env.NODE_ENV === "production" ? "https://autumn-mag.com" : "http://localhost:3000"),
   ),
   title: {
-    default: "Autumn — Le magazine des temps présents",
-    template: "%s — Autumn Magazine",
+    default: "Autumn Glamour Magazine — Dubai & Paris",
+    template: "%s — Autumn Glamour Magazine",
   },
   description:
-    "Un regard libre sur la mode, la culture et celles et ceux qui les font vivre. Un magazine indépendant, fait avec intention à Paris.",
-  applicationName: "Autumn Magazine",
+    "An independent editorial voice across fashion, culture and the people shaping what comes next in Dubai and Paris.",
+  applicationName: "Autumn Glamour Magazine",
   openGraph: {
     type: "website",
-    locale: "fr_FR",
-    siteName: "Autumn Magazine",
-    title: "Autumn — Le magazine des temps présents",
-    description: "Un regard libre sur la mode, la culture et celles et ceux qui les font vivre.",
+    locale: "en_GB",
+    siteName: "Autumn Glamour Magazine — Dubai & Paris",
+    title: "Autumn Glamour Magazine — Dubai & Paris",
+    description: "Fashion, culture and stories shaped between Dubai and Paris.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Autumn — Le magazine des temps présents",
-    description: "Un regard libre sur la mode, la culture et celles et ceux qui les font vivre.",
+    title: "Autumn Glamour Magazine — Dubai & Paris",
+    description: "Fashion, culture and stories shaped between Dubai and Paris.",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

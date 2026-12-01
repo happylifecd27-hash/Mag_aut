@@ -12,7 +12,7 @@ export default async function StudioPage() {
 
   return (
     <main className="studio-page">
-      <Link className="studio-back-link" href="/">← Retour au magazine</Link>
+      <Link className="studio-back-link" href="/">← Back to the magazine</Link>
       {authenticated ? <StudioClient initialPosts={posts} /> : <StudioClient />}
     </main>
   );

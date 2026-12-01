@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 export const dynamic = "force-dynamic";
 
 function formatDate(date: string) {
-  return new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "long", year: "numeric" })
+  return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric" })
     .format(new Date(`${date}T12:00:00`));
 }
 
@@ -20,61 +20,53 @@ export default async function Home() {
     <>
       <SiteHeader />
       <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-dot" /> LE MAGAZINE DES TEMPS PRÉSENTS</p>
-            <h1>La beauté<br />des <em>choses</em><br />qui restent.</h1>
-            <div className="hero-bottom">
-              <p>Un regard libre sur la mode, la culture et celles et ceux qui les font vivre.</p>
-              <a className="round-link" href="#stories" aria-label="Découvrir les histoires">↓</a>
-            </div>
+        <section className="brand-hero" aria-labelledby="brand-hero-title">
+          <div className="brand-hero-topline">
+            <span>INDEPENDENT EDITORIAL</span>
+            <span>DUBAI <b>↔</b> PARIS</span>
           </div>
-          {lead ? (
-            <Link className="hero-image-link" href={`/articles/${lead.slug}`} aria-label={`Lire ${lead.title}`}>
-              <Image
-                className="hero-image"
-                src={lead.imageUrl}
-                alt={lead.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 760px) 100vw, 52vw"
-              />
-              <span className="hero-image-shade" />
-              <span className="hero-image-label"><span>{lead.category}</span><b>Lire le portrait ↗</b></span>
-              <span className="hero-image-index">01 / À LA UNE</span>
-            </Link>
-          ) : (
-            <div className="hero-image-link hero-image-empty">
-              <div className="hero-image-empty-mark">A.</div>
-              <p>Les premières histoires arrivent bientôt.</p>
-            </div>
-          )}
-          <div className="hero-caption"><span>01 — AUTOMNE, TOUJOURS</span><span>PARIS · PARTOUT</span></div>
+          <div className="brand-hero-logo">
+            <Image
+              src="/autumn-logo.png"
+              alt="Autumn Glamour Magazine"
+              width={768}
+              height={768}
+              fetchPriority="high"
+              sizes="(max-width: 760px) 94vw, 76vw"
+            />
+          </div>
+          <p className="eyebrow">FASHION · CULTURE · PEOPLE</p>
+          <h1 id="brand-hero-title">Stories worth<br /><em>staying for.</em></h1>
+          <p className="brand-hero-intro">
+            An independent magazine exploring style, culture and the people shaping what comes next — between Dubai and Paris.
+          </p>
+          <a className="brand-hero-scroll" href="#stories" aria-label="Explore the stories">↓</a>
         </section>
+
+        {lead && (
+          <section className="cover-feature" aria-label="Featured story">
+            <Link className="cover-feature-image" href={`/articles/${lead.slug}`} aria-label={`Read ${lead.title}`}>
+              <Image src={lead.imageUrl} alt={lead.imageAlt} fill fetchPriority="high" sizes="(max-width: 760px) 100vw, 52vw" />
+              <span className="cover-feature-index">THE EDITORIAL COVER</span>
+            </Link>
+            <div className="cover-feature-copy">
+              <p className="eyebrow"><span className="eyebrow-dot" /> THE LATEST STORY</p>
+              <p className="story-meta">{lead.category} <span>·</span> {formatDate(lead.publishedAt)}</p>
+              <h2>{lead.title}</h2>
+              <p className="story-excerpt">{lead.excerpt}</p>
+              <Link className="read-link" href={`/articles/${lead.slug}`}>Read the story <span>↗</span></Link>
+            </div>
+          </section>
+        )}
 
         <section className="stories-section section-wrap" id="stories">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">LE JOURNAL · 2026</p>
-              <h2>À lire <em>lentement.</em></h2>
+              <p className="eyebrow">THE JOURNAL</p>
+              <h2>Selected <em>stories.</em></h2>
             </div>
-            <p className="section-intro">Des conversations, des idées, des images.<br />Le monde à hauteur de regard.</p>
+            <p className="section-intro">Portraits, ideas and images<br />from two cities and beyond.</p>
           </div>
-
-          {lead && (
-            <Link className="lead-story" href={`/articles/${lead.slug}`}>
-              <div className="lead-story-image">
-                <Image src={lead.imageUrl} alt={lead.imageAlt} fill sizes="(max-width: 760px) 100vw, 58vw" />
-                <span className="image-number">01</span>
-              </div>
-              <div className="lead-story-copy">
-                <p className="story-meta">{lead.category} <span>·</span> {formatDate(lead.publishedAt)}</p>
-                <h3>{lead.title}</h3>
-                <p className="story-excerpt">{lead.excerpt}</p>
-                <span className="read-link">Découvrir l’histoire <span>↗</span></span>
-              </div>
-            </Link>
-          )}
 
           {stories.length > 0 ? (
             <div className="story-grid">
@@ -82,7 +74,7 @@ export default async function Home() {
                 <article className="story-card" key={post.id}>
                   <Link className="story-card-image" href={`/articles/${post.slug}`}>
                     <Image src={post.imageUrl} alt={post.imageAlt} fill sizes="(max-width: 760px) 100vw, 33vw" />
-                    <span className="image-number">{String(index + 2).padStart(2, "0")}</span>
+                    <span className="image-number">{String(index + 1).padStart(2, "0")}</span>
                   </Link>
                   <p className="story-meta">{post.category} <span>·</span> {formatDate(post.publishedAt)}</p>
                   <h3><Link href={`/articles/${post.slug}`}>{post.title}</Link></h3>
@@ -93,24 +85,60 @@ export default async function Home() {
           ) : (
             <div className="coming-note">
               <span>✳</span>
-              <p>De nouvelles histoires se préparent.<br />Repassez bientôt.</p>
+              <p>New stories are taking shape.<br />Come back soon.</p>
             </div>
           )}
+          {posts.length > 1 && <Link className="all-stories-link" href="/galerie">Explore the gallery <span>↗</span></Link>}
         </section>
 
-        <section className="manifesto">
-          <p className="eyebrow">UNE HISTOIRE DE REGARD</p>
-          <blockquote>« Le style naît de ce que l’on garde,<br />et de ce que l’on ose. »</blockquote>
-          <p className="manifesto-credit">— LA RÉDACTION</p>
-        </section>
-
-        <section className="newsletter">
-          <div className="newsletter-mark">A.</div>
-          <div>
-            <p className="eyebrow">UNE LETTRE, DE TEMPS EN TEMPS</p>
-            <h2>Des nouvelles<br />qui font <em>du bien.</em></h2>
+        <section className="casting-section">
+          <div className="casting-copy">
+            <p className="eyebrow">CASTING & TALENT</p>
+            <h2>A fresh face.<br />A point of <em>view.</em></h2>
+            <p>We welcome enquiries from models, creatives and people with a story to tell. Get in touch to be considered for future editorials.</p>
+            <Link className="button button-light" href="/contact">Introduce yourself <span>↗</span></Link>
           </div>
-          <Link className="button button-light" href="/contact">Écrire à la rédaction <span>↗</span></Link>
+          <div className="casting-image">
+            <Image
+              src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=85"
+              alt="A contemporary fashion portrait"
+              fill
+              sizes="(max-width: 760px) 100vw, 48vw"
+            />
+            <span>DUBAI · PARIS · EVERYWHERE</span>
+          </div>
+        </section>
+
+        <section className="collaboration-section section-wrap" id="collaborate">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">WORK WITH AUTUMN</p>
+              <h2>Make room for<br /><em>good stories.</em></h2>
+            </div>
+            <p className="section-intro">For thoughtful ideas, creative partnerships<br />and editorial enquiries.</p>
+          </div>
+          <div className="collaboration-grid">
+            <article><span>01</span><h3>Editorial features</h3><p>Share a person, place or perspective our readers should know.</p></article>
+            <article><span>02</span><h3>Creative collaborations</h3><p>Bring a considered idea to life with our editorial team.</p></article>
+            <article><span>03</span><h3>Partnership enquiries</h3><p>Start a conversation about working together across Dubai and Paris.</p></article>
+          </div>
+          <Link className="read-link" href="/contact">Tell us about your idea <span>↗</span></Link>
+        </section>
+
+        <section className="magazine-note">
+          <p className="eyebrow">AUTUMN GLAMOUR MAGAZINE</p>
+          <h2>Two cities.<br /><em>One open conversation.</em></h2>
+          <p>From Dubai to Paris, we follow the details, people and ideas that make culture feel alive.</p>
+          <Link className="button button-dark" href="/about">Discover Autumn <span>↗</span></Link>
+        </section>
+
+        <section className="dispatch-callout">
+          <div>
+            <p className="eyebrow">A NOTE FROM AUTUMN</p>
+            <h2>Good things,<br /><em>occasionally.</em></h2>
+          </div>
+          <p>Stories, images and ideas from Dubai and Paris, delivered every now and then.</p>
+          <a className="button button-light" href="#newsletter">Join the dispatch <span>↗</span></a>
         </section>
       </main>
       <SiteFooter />

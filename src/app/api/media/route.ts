@@ -16,26 +16,26 @@ const imageTypes = [
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) {
-    return NextResponse.json({ error: "Requête non autorisée." }, { status: 403 });
+    return NextResponse.json({ error: "Unauthorized request." }, { status: 403 });
   }
   if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Session expirée." }, { status: 401 });
+    return NextResponse.json({ error: "Your session has expired." }, { status: 401 });
   }
 
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > maxImageBytes + 64 * 1024) {
-    return NextResponse.json({ error: "L’image ne doit pas dépasser 5 Mo." }, { status: 413 });
+    return NextResponse.json({ error: "Images must be 5 MB or smaller." }, { status: 413 });
   }
 
   let formData: FormData;
   try {
     formData = await request.formData();
   } catch {
-    return NextResponse.json({ error: "Fichier image invalide." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid image file." }, { status: 400 });
   }
   const file = formData.get("image");
   if (!(file instanceof File) || file.size === 0 || file.size > maxImageBytes) {
-    return NextResponse.json({ error: "Choisis une image de moins de 5 Mo." }, { status: 400 });
+    return NextResponse.json({ error: "Choose an image smaller than 5 MB." }, { status: 400 });
   }
 
   const bytes = Buffer.from(await file.arrayBuffer());
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   );
   if (!type) {
     return NextResponse.json(
-      { error: "Format non pris en charge. Utilise JPG, PNG, WebP ou GIF." },
+      { error: "Unsupported format. Use JPG, PNG, WebP or GIF." },
       { status: 415 },
     );
   }
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     .upload(filename, bytes, { contentType: type.mime, upsert: false });
   if (error) {
     console.error("Could not upload image to Supabase Storage:", error);
-    return NextResponse.json({ error: "Impossible d’enregistrer l’image." }, { status: 500 });
+    return NextResponse.json({ error: "Unable to save the image." }, { status: 500 });
   }
 
   const { data } = supabase.storage.from("autumn-media").getPublicUrl(filename);

@@ -9,24 +9,24 @@ export function NewsletterForm() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email") ?? "").trim();
-    setNotice("Ton application de messagerie va s’ouvrir pour confirmer l’inscription.");
-    window.location.href = `mailto:autumntv@outlook.be?subject=${encodeURIComponent("Inscription à la lettre Autumn")}&body=${encodeURIComponent(`Adresse e-mail : ${email}`)}`;
+    setNotice("Your email app will open to complete your subscription.");
+    window.location.href = `mailto:autumntv@outlook.be?subject=${encodeURIComponent("Autumn Dispatch subscription")}&body=${encodeURIComponent(`Email address: ${email}`)}`;
   }
 
   return (
     <form className="newsletter-form" onSubmit={prepareEmail}>
-      <label className="visually-hidden" htmlFor="newsletter-email">Adresse e-mail</label>
+      <label className="visually-hidden" htmlFor="newsletter-email">Email address</label>
       <input
         id="newsletter-email"
         name="email"
         type="email"
-        placeholder="Ton adresse e-mail"
+        placeholder="Your email address"
         autoComplete="email"
         required
       />
-      <button className="button button-dark" type="submit">S’inscrire <span>↗</span></button>
+      <button className="button button-light" type="submit">Subscribe <span>↗</span></button>
       <p className="newsletter-form-note" role="status" aria-live="polite">
-        L’inscription est préparée dans ton application e-mail ; aucune adresse n’est stockée sur le site.
+        Your email app will open; addresses are not stored on this website.
         {notice && <span>{notice}</span>}
       </p>
     </form>

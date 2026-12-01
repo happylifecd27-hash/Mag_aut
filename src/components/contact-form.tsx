@@ -13,13 +13,13 @@ export function ContactForm() {
     const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
     const body = [
-      `Nom : ${firstName} ${lastName}`,
-      `E-mail : ${email}`,
+      `Name: ${firstName} ${lastName}`,
+      `Email: ${email}`,
       "",
       message,
     ].join("\n");
-    const subject = `Message du site — ${firstName} ${lastName}`;
-    setNotice("Ton application de messagerie va s’ouvrir pour envoyer le message.");
+    const subject = `Website enquiry — ${firstName} ${lastName}`;
+    setNotice("Your email app will open with your message.");
     window.location.href = `mailto:autumntv@outlook.be?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -27,25 +27,25 @@ export function ContactForm() {
     <form className="contact-form" onSubmit={prepareEmail}>
       <div className="contact-name-row">
         <label>
-          Prénom
+          First name
           <input name="firstName" autoComplete="given-name" required />
         </label>
         <label>
-          Nom
+          Last name
           <input name="lastName" autoComplete="family-name" required />
         </label>
       </div>
       <label>
-        Adresse e-mail
+        Email address
         <input name="email" type="email" autoComplete="email" required />
       </label>
       <label>
-        Ton message
+        Your message
         <textarea name="message" rows={6} maxLength={3000} required />
       </label>
-      <button className="button button-dark" type="submit">Préparer mon e-mail <span>↗</span></button>
+      <button className="button button-dark" type="submit">Prepare email <span>↗</span></button>
       <p className="contact-form-note" role="status" aria-live="polite">
-        Le formulaire prépare un e-mail dans ton application de messagerie ; aucun message n’est stocké sur le site.
+        This form opens your email app; messages are not stored on this website.
         {notice && <span className="contact-notice">{notice}</span>}
       </p>
     </form>

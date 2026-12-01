@@ -9,12 +9,12 @@ export function validatePost(value: unknown):
   | { success: true; data: Omit<Post, "id" | "updatedAt"> }
   | { success: false; message: string } {
   if (typeof value !== "object" || value === null) {
-    return { success: false, message: "Vérifie les champs de l’article." };
+    return { success: false, message: "Check the story fields." };
   }
   const item = value as Record<string, unknown>;
   const requiredText = ["title", "slug", "excerpt", "content", "category", "author", "publishedAt", "imageUrl", "imageAlt"];
   if (requiredText.some((key) => typeof item[key] !== "string")) {
-    return { success: false, message: "Certains champs texte sont manquants." };
+    return { success: false, message: "Some required text fields are missing." };
   }
 
   const title = (item.title as string).trim();
@@ -28,16 +28,16 @@ export function validatePost(value: unknown):
   const imageAlt = (item.imageAlt as string).trim();
 
   if (!title || title.length > maxTitle) {
-    return { success: false, message: `Le titre doit contenir au maximum ${maxTitle} caractères.` };
+    return { success: false, message: `The title must be no longer than ${maxTitle} characters.` };
   }
   if (!slugPattern.test(slug) || slug.length > 120) {
-    return { success: false, message: "L’URL doit utiliser des lettres minuscules, chiffres et tirets." };
+    return { success: false, message: "The URL may only contain lowercase letters, numbers and hyphens." };
   }
   if (!excerpt || excerpt.length > maxExcerpt || !content.trim() || content.length > maxContent) {
-    return { success: false, message: "Ajoute un résumé et un texte d’article (100 000 caractères maximum)." };
+    return { success: false, message: "Add an excerpt and story text (maximum 100,000 characters)." };
   }
   if (!category || category.length > 50 || !author || author.length > 80) {
-    return { success: false, message: "La catégorie ou le nom de l’auteur est invalide." };
+    return { success: false, message: "The category or author name is invalid." };
   }
   const parsedDate = new Date(`${publishedAt}T00:00:00.000Z`);
   if (
@@ -45,13 +45,13 @@ export function validatePost(value: unknown):
     Number.isNaN(parsedDate.getTime()) ||
     parsedDate.toISOString().slice(0, 10) !== publishedAt
   ) {
-    return { success: false, message: "La date de publication est invalide." };
+    return { success: false, message: "The publication date is invalid." };
   }
   if (!imageUrl) {
-    return { success: false, message: "Ajoute une image de couverture à l’article." };
+    return { success: false, message: "Add a cover image to the story." };
   }
   if (imageUrl.startsWith("/")) {
-    return { success: false, message: "Utilise une image importée dans la médiathèque ou un lien direct depuis images.unsplash.com." };
+    return { success: false, message: "Use an uploaded image or a direct link from images.unsplash.com." };
   } else {
     try {
       const url = new URL(imageUrl);
@@ -62,17 +62,17 @@ export function validatePost(value: unknown):
         storageOrigin === url.origin &&
         url.pathname.startsWith("/storage/v1/object/public/autumn-media/");
       if (!isUnsplashImage && !isSupabaseImage) {
-        return { success: false, message: "Utilise une image importée ou un lien direct depuis images.unsplash.com." };
+        return { success: false, message: "Use an uploaded image or a direct link from images.unsplash.com." };
       }
     } catch {
-      return { success: false, message: "L’image doit être une URL valide." };
+      return { success: false, message: "The image must be a valid URL." };
     }
   }
   if (!imageAlt || imageAlt.length > 200) {
-    return { success: false, message: "Ajoute un texte alternatif de 200 caractères maximum." };
+    return { success: false, message: "Add image alt text (maximum 200 characters)." };
   }
   if (typeof item.featured !== "boolean" || typeof item.published !== "boolean") {
-    return { success: false, message: "Le statut de publication est invalide." };
+    return { success: false, message: "The publication status is invalid." };
   }
 
   return {
