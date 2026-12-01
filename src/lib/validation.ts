@@ -1,7 +1,6 @@
 import type { Post } from "./posts";
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const uploadedImagePattern = /^\/uploads\/[0-9a-f-]{36}\.(jpg|png|webp|gif)$/;
 const maxTitle = 160;
 const maxExcerpt = 320;
 const maxContent = 100_000;
@@ -52,17 +51,21 @@ export function validatePost(value: unknown):
     return { success: false, message: "Ajoute une image de couverture à l’article." };
   }
   if (imageUrl.startsWith("/")) {
-    if (!uploadedImagePattern.test(imageUrl)) {
-      return { success: false, message: "Le chemin de l’image importée est invalide." };
-    }
+    return { success: false, message: "Utilise une image importée dans la médiathèque ou un lien direct depuis images.unsplash.com." };
   } else {
     try {
       const url = new URL(imageUrl);
-      if (url.protocol !== "https:" || url.hostname !== "images.unsplash.com") {
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const storageOrigin = supabaseUrl ? new URL(supabaseUrl).origin : null;
+      const isUnsplashImage = url.protocol === "https:" && url.hostname === "images.unsplash.com";
+      const isSupabaseImage =
+        storageOrigin === url.origin &&
+        url.pathname.startsWith("/storage/v1/object/public/autumn-media/");
+      if (!isUnsplashImage && !isSupabaseImage) {
         return { success: false, message: "Utilise une image importée ou un lien direct depuis images.unsplash.com." };
       }
     } catch {
-      return { success: false, message: "L’image doit être une URL valide ou un chemin local." };
+      return { success: false, message: "L’image doit être une URL valide." };
     }
   }
   if (!imageAlt || imageAlt.length > 200) {

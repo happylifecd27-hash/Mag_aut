@@ -253,6 +253,7 @@ button { color: inherit; }
 .delete-button { width: 27px; height: 27px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 17px; line-height: 1; }
 .delete-button:hover { border-color: var(--rust); color: var(--rust); }
 .editor-card { padding: 32px clamp(24px, 4vw, 55px); }
+.password-card { margin-top: 22px; }
 .editor-heading { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .editor-heading .eyebrow { margin-bottom: 5px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }

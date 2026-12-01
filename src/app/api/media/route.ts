@@ -1,9 +1,8 @@
 import { isAdminAuthenticated } from "@/lib/auth";
 import { isSameOrigin } from "@/lib/request-security";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 
 export const runtime = "nodejs";
 
@@ -38,15 +37,28 @@ export async function POST(request: Request) {
   if (!(file instanceof File) || file.size === 0 || file.size > maxImageBytes) {
     return NextResponse.json({ error: "Choisis une image de moins de 5 Mo." }, { status: 400 });
   }
+
   const bytes = Buffer.from(await file.arrayBuffer());
-  const type = imageTypes.find((candidate) => candidate.mime === file.type && candidate.signature(bytes));
+  const type = imageTypes.find(
+    (candidate) => candidate.mime === file.type && candidate.signature(bytes),
+  );
   if (!type) {
-    return NextResponse.json({ error: "Format non pris en charge. Utilise JPG, PNG, WebP ou GIF." }, { status: 415 });
+    return NextResponse.json(
+      { error: "Format non pris en charge. Utilise JPG, PNG, WebP ou GIF." },
+      { status: 415 },
+    );
   }
 
-  const directory = path.join(process.cwd(), "data", "uploads");
-  await mkdir(directory, { recursive: true });
+  const supabase = await createSupabaseServerClient();
   const filename = `${randomUUID()}.${type.extension}`;
-  await writeFile(path.join(directory, filename), bytes, { flag: "wx" });
-  return NextResponse.json({ url: `/uploads/${filename}` }, { status: 201 });
+  const { error } = await supabase.storage
+    .from("autumn-media")
+    .upload(filename, bytes, { contentType: type.mime, upsert: false });
+  if (error) {
+    console.error("Could not upload image to Supabase Storage:", error);
+    return NextResponse.json({ error: "Impossible d’enregistrer l’image." }, { status: 500 });
+  }
+
+  const { data } = supabase.storage.from("autumn-media").getPublicUrl(filename);
+  return NextResponse.json({ url: data.publicUrl }, { status: 201 });
 }

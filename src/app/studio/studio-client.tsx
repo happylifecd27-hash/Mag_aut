@@ -27,6 +27,7 @@ export function StudioClient({ initialPosts }: { initialPosts?: Post[] }) {
   const [slugTouched, setSlugTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [passwordNotice, setPasswordNotice] = useState("");
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -148,6 +149,38 @@ export function StudioClient({ initialPosts }: { initialPosts?: Post[] }) {
       else setNotice("La déconnexion n’a pas abouti. Recharge la page.");
     } catch {
       setNotice("Impossible de contacter le serveur. Recharge la page.");
+    }
+  }
+
+  async function changePassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setPasswordNotice("");
+    const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
+    const currentPassword = String(formData.get("currentPassword") ?? "");
+    const newPassword = String(formData.get("newPassword") ?? "");
+    const confirmPassword = String(formData.get("confirmPassword") ?? "");
+    if (newPassword !== confirmPassword) {
+      setPasswordNotice("Les nouveaux mots de passe ne correspondent pas.");
+      setBusy(false);
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/auth/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Modification impossible.");
+      formElement.reset();
+      setPasswordNotice("Mot de passe modifié.");
+    } catch (error) {
+      setPasswordNotice(error instanceof Error ? error.message : "Modification impossible.");
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -318,6 +351,34 @@ export function StudioClient({ initialPosts }: { initialPosts?: Post[] }) {
           </form>
         </section>
       </div>
+      <section className="editor-card password-card">
+        <div className="editor-heading">
+          <div>
+            <p className="eyebrow">SÉCURITÉ DU COMPTE</p>
+            <h2>Changer le mot de passe</h2>
+          </div>
+        </div>
+        <form className="studio-form" onSubmit={changePassword}>
+          <label>
+            Mot de passe actuel
+            <input name="currentPassword" type="password" autoComplete="current-password" required />
+          </label>
+          <div className="form-row">
+            <label>
+              Nouveau mot de passe (12 caractères minimum)
+              <input name="newPassword" type="password" autoComplete="new-password" minLength={12} maxLength={1024} required />
+            </label>
+            <label>
+              Confirmer le nouveau mot de passe
+              <input name="confirmPassword" type="password" autoComplete="new-password" minLength={12} maxLength={1024} required />
+            </label>
+          </div>
+          {passwordNotice && <p className="form-notice" role="status">{passwordNotice}</p>}
+          <button className="button button-dark" type="submit" disabled={busy}>
+            {busy ? "Modification…" : "Mettre à jour le mot de passe"}
+          </button>
+        </form>
+      </section>
     </div>
   );
 }

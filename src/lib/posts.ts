@@ -1,8 +1,6 @@
 import "server-only";
 
-import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type Post = {
   id: string;
@@ -20,79 +18,115 @@ export type Post = {
   updatedAt: string;
 };
 
-const postsFile = path.join(process.cwd(), "data", "posts.json");
+type PostInput = Omit<Post, "id" | "updatedAt">;
 
-async function ensurePostsFile() {
-  await mkdir(path.dirname(postsFile), { recursive: true });
-  try {
-    await readFile(postsFile, "utf8");
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    try {
-      await writeFile(postsFile, "[]\n", { flag: "wx" });
-    } catch (writeError) {
-      if ((writeError as NodeJS.ErrnoException).code !== "EEXIST") throw writeError;
-    }
+function toPost(row: {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  author: string;
+  published_at: string;
+  image_url: string;
+  image_alt: string;
+  featured: boolean;
+  published: boolean;
+  updated_at: string;
+}): Post {
+  return {
+    id: row.id,
+    title: row.title,
+    slug: row.slug,
+    excerpt: row.excerpt,
+    content: row.content,
+    category: row.category,
+    author: row.author,
+    publishedAt: row.published_at,
+    imageUrl: row.image_url,
+    imageAlt: row.image_alt,
+    featured: row.featured,
+    published: row.published,
+    updatedAt: row.updated_at,
+  };
+}
+
+function toRow(input: PostInput) {
+  return {
+    title: input.title,
+    slug: input.slug,
+    excerpt: input.excerpt,
+    content: input.content,
+    category: input.category,
+    author: input.author,
+    published_at: input.publishedAt,
+    image_url: input.imageUrl,
+    image_alt: input.imageAlt,
+    featured: input.featured,
+    published: input.published,
+  };
+}
+
+function throwPostError(error: { code?: string; message: string }): never {
+  if (error.code === "23505") {
+    throw new Error("An article with this URL already exists.");
   }
+  throw new Error(`Supabase article operation failed: ${error.message}`);
 }
 
 export async function getAllPosts(): Promise<Post[]> {
-  await ensurePostsFile();
-  const contents = await readFile(postsFile, "utf8");
-  const posts: unknown = JSON.parse(contents);
-  if (!Array.isArray(posts)) throw new Error("The posts data file must contain an array.");
-  return posts as Post[];
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .order("published_at", { ascending: false });
+  if (error) throwPostError(error);
+  return data.map(toPost);
 }
 
 export async function getPublishedPosts(): Promise<Post[]> {
-  const posts = await getAllPosts();
-  return posts
-    .filter((post) => post.published)
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("published", true)
+    .order("published_at", { ascending: false });
+  if (error) throwPostError(error);
+  return data.map(toPost);
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | undefined> {
-  const posts = await getPublishedPosts();
-  return posts.find((post) => post.slug === slug);
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("slug", slug)
+    .eq("published", true)
+    .maybeSingle();
+  if (error) throwPostError(error);
+  return data ? toPost(data) : undefined;
 }
 
-export async function savePost(
-  input: Omit<Post, "id" | "updatedAt">,
-  id?: string,
-): Promise<Post> {
-  const posts = await getAllPosts();
-  const existingIndex = id ? posts.findIndex((post) => post.id === id) : -1;
-  if (id && existingIndex === -1) throw new Error("Article not found.");
-  if (posts.some((post) => post.slug === input.slug && post.id !== id)) {
-    throw new Error("An article with this URL already exists.");
-  }
-
-  const post: Post = {
-    ...input,
-    id: id ?? randomUUID(),
-    updatedAt: new Date().toISOString(),
-  };
-  if (existingIndex === -1) posts.unshift(post);
-  else posts[existingIndex] = post;
-
-  await writePosts(posts);
-  return post;
+export async function savePost(input: PostInput, id?: string): Promise<Post> {
+  const supabase = await createSupabaseServerClient();
+  const query = id
+    ? supabase.from("posts").update(toRow(input)).eq("id", id)
+    : supabase.from("posts").insert(toRow(input));
+  const { data, error } = await query.select("*").maybeSingle();
+  if (error) throwPostError(error);
+  if (!data) throw new Error("Article not found.");
+  return toPost(data);
 }
 
 export async function deletePost(id: string): Promise<boolean> {
-  const posts = await getAllPosts();
-  const remaining = posts.filter((post) => post.id !== id);
-  if (remaining.length === posts.length) return false;
-  await writePosts(remaining);
-  return true;
-}
-
-async function writePosts(posts: Post[]) {
-  await mkdir(path.dirname(postsFile), { recursive: true });
-  const temporaryFile = `${postsFile}.${randomUUID()}.tmp`;
-  await writeFile(temporaryFile, `${JSON.stringify(posts, null, 2)}\n`, {
-    encoding: "utf8",
-    flag: "wx",
-  });
-  await rename(temporaryFile, postsFile);
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("posts")
+    .delete()
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+  if (error) throwPostError(error);
+  return data !== null;
 }
