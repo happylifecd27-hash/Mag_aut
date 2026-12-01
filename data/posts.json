@@ -1,0 +1,62 @@
+[
+  {
+    "id": "scene-francaise",
+    "title": "Le cinéma en clair-obscur : une génération sans étiquette",
+    "slug": "cinema-en-clair-obscur",
+    "excerpt": "Un portrait de celles et ceux qui réinventent le jeu, entre instinct, élégance singulière et nouvelles façons de raconter le monde.",
+    "content": "Il y a des présences qui ne cherchent pas à prendre la lumière. Elles la déplacent. Certains acteurs préfèrent la justesse à l’effet, le mouvement intérieur au geste appris.\n\nPour eux, le cinéma n’est pas une destination mais une conversation ouverte : avec un personnage, un réalisateur, parfois avec le silence entre deux prises.\n\nÀ Paris, dans une lumière de fin d’après-midi, nous parlons du métier comme d’un espace de liberté, de la nécessité de rester disponible et de ce que le style révèle quand on cesse de vouloir impressionner.\n\nL’élégance commence peut-être là : dans cette façon d’habiter l’incertitude sans la maquiller.",
+    "category": "Cinéma",
+    "author": "La rédaction",
+    "publishedAt": "2026-10-13",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1800&q=88",
+    "imageAlt": "Portrait éditorial dans une lumière douce",
+    "featured": true,
+    "published": true,
+    "updatedAt": "2026-10-13T10:00:00.000Z"
+  },
+  {
+    "id": "art-intention",
+    "title": "L’art de l’intention : habiller ce que l’on est",
+    "slug": "art-de-l-intention",
+    "excerpt": "Une conversation sur le vêtement comme langage intime, la création sans bruit et la beauté des choix assumés.",
+    "content": "Avant le vêtement, il y a une intention. Une humeur, une mémoire, quelque chose que l’on ne sait pas toujours nommer et que l’on porte pourtant avec soi.\n\nÀ Paris, Cyril compose des silhouettes qui ressemblent à des phrases. Rien n’y est tout à fait laissé au hasard, et rien ne semble forcé. Il parle de matière, de patience, de cette émotion discrète que provoque une pièce qui tombe juste.\n\nNous avons parlé de création et de regard, mais aussi de ce qui demeure quand la tendance est passée. Sa réponse tient en peu de mots : le temps, le geste, et la liberté de recommencer.",
+    "category": "Mode",
+    "author": "Camille Durand",
+    "publishedAt": "2026-06-20",
+    "imageUrl": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=85",
+    "imageAlt": "Une silhouette contemporaine dans une rue parisienne",
+    "featured": false,
+    "published": true,
+    "updatedAt": "2026-06-20T10:00:00.000Z"
+  },
+  {
+    "id": "lumiere-automne",
+    "title": "La lumière de septembre, et tout ce qu’elle promet",
+    "slug": "lumiere-de-septembre",
+    "excerpt": "Dans l’atelier de Louise, les tissus anciens retrouvent une autre vie et les couleurs changent avec les saisons.",
+    "content": "L’atelier de Louise est au fond d’une cour, derrière une porte qui grince juste assez pour annoncer qu’on entre ailleurs.\n\nSur les grandes tables, des étoffes attendent. Certaines viennent de maisons oubliées, d’autres ont traversé les années dans une armoire de famille. Louise les regarde comme des paysages : elle y cherche un pli, une trace, le début d’une forme.\n\nÀ l’approche de l’automne, les couleurs se font plus profondes. Rien n’est spectaculaire. C’est précisément ce qui rend le lieu si précieux.",
+    "category": "Rencontres",
+    "author": "Élise Martin",
+    "publishedAt": "2026-09-04",
+    "imageUrl": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85",
+    "imageAlt": "Portrait de mode aux teintes chaudes",
+    "featured": false,
+    "published": true,
+    "updatedAt": "2026-09-04T10:00:00.000Z"
+  },
+  {
+    "id": "objets-qui-restent",
+    "title": "Les objets que l’on garde près de soi",
+    "slug": "objets-que-l-on-garde",
+    "excerpt": "Une photographe raconte les petits objets du quotidien qui, sans bruit, finissent par raconter une vie.",
+    "content": "Sur son bureau, il y a un carnet à la couverture froissée, un verre ébréché et une photographie dont les couleurs ont presque disparu.\n\nMaya ne collectionne pas. Elle garde. La nuance lui importe : chaque objet porte une histoire qui n’appartient qu’à lui, et une autre qui commence quand quelqu’un le remarque.\n\nNous avons photographié ces traces minuscules, avec la lumière lente d’un dimanche. Il en ressort une évidence : les choses qui comptent le plus sont rarement celles que l’on avait prévu de conserver.",
+    "category": "Culture",
+    "author": "La rédaction",
+    "publishedAt": "2026-05-14",
+    "imageUrl": "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85",
+    "imageAlt": "Un intérieur calme baigné de lumière naturelle",
+    "featured": false,
+    "published": true,
+    "updatedAt": "2026-05-14T10:00:00.000Z"
+  }
+]
