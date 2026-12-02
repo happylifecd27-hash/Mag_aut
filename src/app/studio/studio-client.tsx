@@ -1,6 +1,8 @@
 "use client";
 
 import type { Post } from "@/lib/posts";
+import type { GalleryItem } from "@/lib/gallery";
+import { StudioGalleryManager } from "@/components/studio-gallery-manager";
 import { FormEvent, useState } from "react";
 
 type PostForm = Omit<Post, "id" | "updatedAt">;
@@ -19,7 +21,13 @@ const emptyPost: PostForm = {
   published: false,
 };
 
-export function StudioClient({ initialPosts }: { initialPosts?: Post[] }) {
+export function StudioClient({
+  initialPosts,
+  initialGalleryItems = [],
+}: {
+  initialPosts?: Post[];
+  initialGalleryItems?: GalleryItem[];
+}) {
   const [posts, setPosts] = useState(initialPosts ?? []);
   const isAuthenticated = initialPosts !== undefined;
   const [form, setForm] = useState<PostForm>(emptyPost);
@@ -351,6 +359,7 @@ export function StudioClient({ initialPosts }: { initialPosts?: Post[] }) {
           </form>
         </section>
       </div>
+      <StudioGalleryManager initialItems={initialGalleryItems} />
       <section className="editor-card password-card">
         <div className="editor-heading">
           <div>

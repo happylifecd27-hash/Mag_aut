@@ -25,8 +25,8 @@ export default function ContactPage() {
           <section className="contact-details" aria-label="Contact details">
             <div className="contact-detail-block">
               <p className="eyebrow">EMAIL OR CALL</p>
-              <a href="mailto:autumntv@outlook.be">autumntv@outlook.be</a>
-              <a href="tel:+971589379782">+971 58 937 9782</a>
+              <a href="mailto:contact@autumn-mag.com">contact@autumn-mag.com</a>
+              <a href="tel:+971589074933">+971 58 907 4933</a>
             </div>
             <div className="contact-detail-block" id="visit">
               <p className="eyebrow">FIND US</p>

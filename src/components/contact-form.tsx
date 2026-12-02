@@ -20,7 +20,7 @@ export function ContactForm() {
     ].join("\n");
     const subject = `Website enquiry — ${firstName} ${lastName}`;
     setNotice("Your email app will open with your message.");
-    window.location.href = `mailto:autumntv@outlook.be?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:contact@autumn-mag.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (

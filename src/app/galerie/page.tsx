@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { getPublishedGalleryItems } from "@/lib/gallery";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -9,34 +10,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/galerie" },
 };
 
-const gallery = [
-  {
-    src: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85",
-    alt: "A fashion silhouette on a city street",
-    label: "In motion",
-    shape: "gallery-tall",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1677404838822-2dd8ebf3e2c4?auto=format&fit=crop&w=900&q=85",
-    alt: "A still life inspired by beauty and fashion",
-    label: "Objects of note",
-    shape: "",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1605543494419-899f1dbd149a?auto=format&fit=crop&w=900&q=85",
-    alt: "Contemporary architecture framed by trees",
-    label: "Beyond the frame",
-    shape: "",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1654892968823-ea564870a96f?auto=format&fit=crop&w=1200&q=85",
-    alt: "Magazines and carefully composed images",
-    label: "The printed page",
-    shape: "gallery-wide",
-  },
-];
+export default async function GalleryPage() {
+  const gallery = await getPublishedGalleryItems();
 
-export default function GalleryPage() {
   return (
     <>
       <SiteHeader />
@@ -51,15 +27,29 @@ export default function GalleryPage() {
           </div>
           <div className="gallery-grid">
             {gallery.map((item, index) => (
-              <figure className={`gallery-item ${item.shape}`} key={item.src}>
+              <figure
+                className={`gallery-item ${index === 0 ? "gallery-tall" : ""} ${index === 3 ? "gallery-wide" : ""}`}
+                key={item.id}
+              >
                 <div className="gallery-image">
-                  <Image src={item.src} alt={item.alt} fill sizes="(max-width: 760px) 50vw, 33vw" />
+                  {item.mediaType === "image" ? (
+                    <Image src={item.mediaUrl} alt={item.altText} fill sizes="(max-width: 760px) 50vw, 33vw" />
+                  ) : (
+                    <video
+                      src={item.mediaUrl}
+                      aria-label={item.altText}
+                      controls
+                      playsInline
+                      preload="metadata"
+                    />
+                  )}
                   <span>{String(index + 1).padStart(2, "0")}</span>
                 </div>
-                <figcaption>{item.label}</figcaption>
+                {item.caption && <figcaption>{item.caption}</figcaption>}
               </figure>
             ))}
           </div>
+          {gallery.length === 0 && <p className="coming-note">New visual stories are on their way.</p>}
         </section>
       </main>
       <SiteFooter />

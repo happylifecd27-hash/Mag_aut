@@ -26,8 +26,8 @@ export function SiteFooter() {
         <div className="footer-column">
           <h2 className="footer-heading">Contact</h2>
           <ul className="footer-links">
-            <li><a href="mailto:autumntv@outlook.be">autumntv@outlook.be</a></li>
-            <li><a href="tel:+971589379782">+971 58 937 9782</a></li>
+            <li><a href="mailto:contact@autumn-mag.com">contact@autumn-mag.com</a></li>
+            <li><a href="tel:+971589074933">+971 58 907 4933</a></li>
             <li><Link href="/contact#visit">Sharjah, United Arab Emirates</Link></li>
           </ul>
         </div>

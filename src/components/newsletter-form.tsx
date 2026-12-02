@@ -10,7 +10,7 @@ export function NewsletterForm() {
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email") ?? "").trim();
     setNotice("Your email app will open to complete your subscription.");
-    window.location.href = `mailto:autumntv@outlook.be?subject=${encodeURIComponent("Autumn Dispatch subscription")}&body=${encodeURIComponent(`Email address: ${email}`)}`;
+    window.location.href = `mailto:contact@autumn-mag.com?subject=${encodeURIComponent("Autumn Dispatch subscription")}&body=${encodeURIComponent(`Email address: ${email}`)}`;
   }
 
   return (
