@@ -234,6 +234,7 @@ button { color: inherit; }
 .about-invite .eyebrow { color: #b8bbae; }
 .about-invite h2 { margin: 17px 0 25px; font-family: var(--serif); font-size: clamp(39px, 5vw, 63px); font-weight: 400; letter-spacing: -.05em; line-height: 1.02; }
 .about-invite h2 em { color: #c78d74; }
+.about-invite > p:not(.eyebrow) { max-width: 560px; margin: 0 0 25px; color: #c4c8d6; font-size: 13px; line-height: 1.8; }
 .contact-page { padding-bottom: 105px; }
 .contact-heading { max-width: 830px; margin: 50px auto 66px; text-align: center; }
 .contact-heading h1 { font-size: clamp(57px, 7.5vw, 94px); }
@@ -374,19 +375,19 @@ button { color: inherit; }
   .brand-hero { min-height: 590px; padding: 18px 5vw 43px; }
   .brand-hero-topline { font-size: 6px; letter-spacing: .12em; }
   .brand-hero-topline b { padding: 0 4px; }
-  .brand-hero-logo { width: 94vw; height: clamp(160px, 52vw, 230px); margin: 32px auto 23px; }
-  .brand-hero h1 { margin: 16px 0 12px; font-size: clamp(47px, 12vw, 68px); }
+  .brand-hero-logo { display: none; }
+  .brand-hero h1 { margin: 16px 0 12px; font-size: clamp(42px, 11vw, 62px); line-height: 1.02; }
   .brand-hero-intro { max-width: 370px; font-size: 12px; }
   .brand-hero-scroll { margin-top: 21px; }
   .cover-feature { grid-template-columns: 1fr; }
   .cover-feature-image { min-height: 360px; }
   .cover-feature-copy { padding: 37px 7vw 43px; }
   .cover-feature-copy > .eyebrow { margin-bottom: 20px; }
-  .cover-feature-copy h2 { font-size: 42px; }
+  .cover-feature-copy h2 { font-size: clamp(34px, 10vw, 42px); line-height: 1.08; }
   .all-stories-link { margin-top: 30px; }
   .casting-section { grid-template-columns: 1fr; }
   .casting-copy { padding: 55px 7vw 49px; }
-  .casting-copy h2 { font-size: 52px; }
+  .casting-copy h2 { font-size: clamp(42px, 12vw, 52px); line-height: 1.02; }
   .casting-image { min-height: 360px; }
   .collaboration-section { padding-top: 78px; padding-bottom: 75px; }
   .collaboration-grid { grid-template-columns: 1fr; }
@@ -445,7 +446,7 @@ button { color: inherit; }
   .values-grid article { min-height: 0; padding: 21px 0 24px; }
   .values-grid article + article { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
   .values-grid h2 { margin: 15px 0 7px; }
-  .about-invite { margin: 0 -5vw; padding: 53px 5vw; }
+  .about-invite { margin: 0 -5vw; padding: 53px 5vw max(72px, env(safe-area-inset-bottom)); }
   .contact-page { padding: 32px 5vw 72px; }
   .contact-heading { margin: 42px auto 43px; }
   .contact-heading h1 { font-size: clamp(55px, 13vw, 78px); }

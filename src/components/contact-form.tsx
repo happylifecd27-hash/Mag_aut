@@ -5,8 +5,9 @@ import { type FormEvent, useState } from "react";
 export function ContactForm() {
   const [notice, setNotice] = useState("");
 
-  function prepareEmail(event: FormEvent<HTMLFormElement>) {
+  async function prepareEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     const formData = new FormData(event.currentTarget);
     const firstName = String(formData.get("firstName") ?? "").trim();
     const lastName = String(formData.get("lastName") ?? "").trim();
@@ -19,8 +20,20 @@ export function ContactForm() {
       message,
     ].join("\n");
     const subject = `Website enquiry — ${firstName} ${lastName}`;
-    setNotice("Your email app will open with your message.");
-    window.location.href = `mailto:contact@autumn-mag.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ firstName, lastName, email, message }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Unable to send your message.");
+      setNotice("Thank you. Your message has been received by the Autumn team.");
+      formElement.reset();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Unable to send your message.");
+      window.location.href = `mailto:contact@autumn-mag.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
   }
 
   return (
@@ -43,9 +56,8 @@ export function ContactForm() {
         Your message
         <textarea name="message" rows={6} maxLength={3000} required />
       </label>
-      <button className="button button-dark" type="submit">Prepare email <span>↗</span></button>
+      <button className="button button-dark" type="submit">Send message <span>↗</span></button>
       <p className="contact-form-note" role="status" aria-live="polite">
-        This form opens your email app; messages are not stored on this website.
         {notice && <span className="contact-notice">{notice}</span>}
       </p>
     </form>

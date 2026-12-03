@@ -12,7 +12,7 @@ export function SiteFooter() {
           <Link className="footer-wordmark" href="/" aria-label="Autumn Glamour Magazine home">
             <Image src="/autumn-logo.png" alt="Autumn Glamour Magazine" width={768} height={768} />
           </Link>
-          <p>An independent editorial voice across fashion, culture and the people shaping what comes next.</p>
+          <p>An international digital publication exploring luxury, fashion, and the creatives shaping modern culture.</p>
         </div>
         <nav className="footer-column" aria-label="Footer navigation">
           <h2 className="footer-heading">Explore</h2>

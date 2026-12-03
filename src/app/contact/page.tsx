@@ -17,8 +17,8 @@ export default function ContactPage() {
       <main className="info-page contact-page">
         <header className="contact-heading">
           <p className="eyebrow"><span className="eyebrow-dot" /> GOOD CONVERSATIONS START HERE</p>
-          <h1>Have an idea?<br /><em>Let’s talk.</em></h1>
-          <p>A story to share, a collaboration to imagine, or simply a note to send? Our editors would love to hear from you.</p>
+          <h1>Have a vision?<br /><em>Let&apos;s collaborate.</em></h1>
+          <p>Editorial features, brand partnerships, press inquiries, or creative projects—connect directly with the Autumn Glamour Magazine team.</p>
         </header>
 
         <div className="contact-layout">

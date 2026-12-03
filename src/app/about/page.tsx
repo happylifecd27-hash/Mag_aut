@@ -20,20 +20,19 @@ export default function AboutPage() {
         <section className="about-hero">
           <div className="about-copy">
             <p className="eyebrow">AUTUMN GLAMOUR MAGAZINE</p>
-            <h1>One lens,<br />countless <em>stories.</em></h1>
+            <h1>One vision,<br /><em>global stories.</em></h1>
             <p className="about-lead">
-              Autumn is an independent magazine exploring the meeting points of fashion, culture and ideas, between Dubai and Paris.
+              Autumn Glamour Magazine is an international digital publication exploring luxury, fashion, and the creatives shaping modern culture.
             </p>
             <p className="about-body-copy">
-              We tell stories of singular journeys, creative gestures and images that stay with us.
-              With curiosity and intention, we make space for emerging voices and enduring craft.
+              Through curated features and visual storytelling, we spotlight distinctive voices and influential moments worldwide.
             </p>
             <Link className="read-link" href="/#stories">Explore the magazine <span>↗</span></Link>
           </div>
           <div className="about-image">
             <Image
-              src="https://images.unsplash.com/photo-1612653847835-514a16f16dc3?auto=format&fit=crop&w=1400&q=85"
-              alt="A creative workspace arranged around a magazine"
+              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=90"
+              alt="Fashion editorial portrait in a refined setting"
               fill
               fetchPriority="high"
               sizes="(max-width: 760px) 100vw, 50vw"
@@ -72,6 +71,7 @@ export default function AboutPage() {
         <section className="about-invite">
           <p className="eyebrow">HAVE A STORY TO SHARE?</p>
           <h2>The next one could<br />be <em>yours.</em></h2>
+          <p>Your story belongs in the spotlight. Reach out to our editorial team to discuss upcoming features and partnerships.</p>
           <Link className="button button-dark" href="/contact">Write to the editors <span>↗</span></Link>
         </section>
       </main>

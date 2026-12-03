@@ -22,7 +22,7 @@ export default async function Home() {
       <main>
         <section className="brand-hero" aria-labelledby="brand-hero-title">
           <div className="brand-hero-topline">
-            <span>INDEPENDENT EDITORIAL</span>
+            <span>INTERNATIONAL DIGITAL EDITION • LUXURY &amp; FASHION</span>
             <span>DUBAI <b>↔</b> PARIS</span>
           </div>
           <div className="brand-hero-logo">
@@ -35,10 +35,10 @@ export default async function Home() {
               sizes="(max-width: 760px) 94vw, 76vw"
             />
           </div>
-          <p className="eyebrow">FASHION · CULTURE · PEOPLE</p>
-          <h1 id="brand-hero-title">Stories worth<br /><em>staying for.</em></h1>
+          <p className="eyebrow">FASHION · CULTURE · LUXURY</p>
+          <h1 id="brand-hero-title">Where Luxury<br /><em>Meets Vision.</em></h1>
           <p className="brand-hero-intro">
-            An independent magazine exploring style, culture and the people shaping what comes next — between Dubai and Paris.
+            An international digital publication curating high fashion, cultural icons, and bold creative stories across Dubai, Paris, and global stages.
           </p>
           <a className="brand-hero-scroll" href="#stories" aria-label="Explore the stories">↓</a>
         </section>
@@ -95,13 +95,13 @@ export default async function Home() {
           <div className="casting-copy">
             <p className="eyebrow">CASTING & TALENT</p>
             <h2>A fresh face.<br />A point of <em>view.</em></h2>
-            <p>We welcome enquiries from models, creatives and people with a story to tell. Get in touch to be considered for future editorials.</p>
+            <p>We welcome submissions from models, photographers, designers, and creatives with a distinct visual identity for upcoming digital features and editorial shoots.</p>
             <Link className="button button-light" href="/contact">Introduce yourself <span>↗</span></Link>
           </div>
           <div className="casting-image">
             <Image
-              src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=85"
-              alt="A contemporary fashion portrait"
+              src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=90"
+              alt="Editorial fashion portrait on location"
               fill
               sizes="(max-width: 760px) 100vw, 48vw"
             />
