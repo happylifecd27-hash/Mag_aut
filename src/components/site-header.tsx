@@ -18,10 +18,10 @@ export function SiteHeader() {
       <Link className="wordmark" href="/" aria-label="Autumn Glamour Magazine — Dubai and Paris">
         <Image
           className="wordmark-image"
-          src="/autumn-logo.png"
+          src="/autumn-header-logo.png"
           alt="Autumn Glamour Magazine"
-          width={768}
-          height={768}
+          width={1100}
+          height={337}
           loading="eager"
         />
       </Link>

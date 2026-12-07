@@ -40,7 +40,6 @@ export default async function Home() {
           <p className="brand-hero-intro">
             An international digital publication curating high fashion, cultural icons, and bold creative stories across Dubai, Paris, and global stages.
           </p>
-          <a className="brand-hero-scroll" href="#stories" aria-label="Explore the stories">↓</a>
         </section>
 
         {lead && (
