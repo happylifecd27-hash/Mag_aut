@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getPublishedPosts } from "@/lib/posts";
+import { getSiteImage } from "@/lib/site-images";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -12,7 +13,11 @@ function formatDate(date: string) {
 }
 
 export default async function Home() {
-  const posts = await getPublishedPosts();
+  const [posts, homeLogo, castingImage] = await Promise.all([
+    getPublishedPosts(),
+    getSiteImage("home-logo"),
+    getSiteImage("home-casting"),
+  ]);
   const lead = posts.find((post) => post.featured) ?? posts[0];
   const stories = posts.filter((post) => post.id !== lead?.id).slice(0, 3);
 
@@ -27,10 +32,10 @@ export default async function Home() {
           </div>
           <div className="brand-hero-logo">
             <Image
-              src="/autumn-logo.png"
-              alt="Autumn Glamour Magazine"
-              width={768}
-              height={768}
+              src={homeLogo.imageUrl}
+              alt={homeLogo.altText}
+              width={homeLogo.width}
+              height={homeLogo.height}
               fetchPriority="high"
               sizes="(max-width: 760px) 94vw, 76vw"
             />
@@ -99,8 +104,8 @@ export default async function Home() {
           </div>
           <div className="casting-image">
             <Image
-              src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=90"
-              alt="Editorial fashion portrait on location"
+              src={castingImage.imageUrl}
+              alt={castingImage.altText}
               fill
               sizes="(max-width: 760px) 100vw, 48vw"
             />

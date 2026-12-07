@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getSiteImage } from "@/lib/site-images";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const portrait = await getSiteImage("about-portrait");
+
   return (
     <>
       <SiteHeader />
@@ -31,8 +34,8 @@ export default function AboutPage() {
           </div>
           <div className="about-image">
             <Image
-              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=90"
-              alt="Fashion editorial portrait in a refined setting"
+              src={portrait.imageUrl}
+              alt={portrait.altText}
               fill
               fetchPriority="high"
               sizes="(max-width: 760px) 100vw, 50vw"

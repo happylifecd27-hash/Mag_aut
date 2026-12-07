@@ -2,7 +2,9 @@
 
 import type { Post } from "@/lib/posts";
 import type { GalleryItem } from "@/lib/gallery";
+import type { SiteImage } from "@/lib/site-image-config";
 import { StudioGalleryManager } from "@/components/studio-gallery-manager";
+import { StudioSiteImageManager } from "@/components/studio-site-image-manager";
 import { FormEvent, useState } from "react";
 
 type PostForm = Omit<Post, "id" | "updatedAt">;
@@ -24,9 +26,13 @@ const emptyPost: PostForm = {
 export function StudioClient({
   initialPosts,
   initialGalleryItems = [],
+  initialSiteImages = [],
+  siteImagesConfigured = true,
 }: {
   initialPosts?: Post[];
   initialGalleryItems?: GalleryItem[];
+  initialSiteImages?: SiteImage[];
+  siteImagesConfigured?: boolean;
 }) {
   const [posts, setPosts] = useState(initialPosts ?? []);
   const isAuthenticated = initialPosts !== undefined;
@@ -226,7 +232,7 @@ export function StudioClient({
         <div>
           <p className="eyebrow">AUTUMN · DIGITAL EDITION</p>
           <h1>The Studio</h1>
-          <p>Write, organise and publish stories for the magazine.</p>
+          <p>Manage stories, gallery media and every fixed image used across the magazine.</p>
         </div>
         <button className="button button-outline" onClick={logout}>Sign out</button>
       </header>
@@ -360,6 +366,10 @@ export function StudioClient({
         </section>
       </div>
       <StudioGalleryManager initialItems={initialGalleryItems} />
+      <StudioSiteImageManager
+        initialImages={initialSiteImages}
+        configured={siteImagesConfigured}
+      />
       <section className="editor-card password-card">
         <div className="editor-heading">
           <div>

@@ -1,16 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { getSiteImage } from "@/lib/site-images";
 
 const instagramUrl = "https://www.instagram.com/autumnglamour_mag/";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const logo = await getSiteImage("footer-logo");
+
   return (
     <footer className="site-footer">
       <div className="footer-grid">
         <div className="footer-brand">
           <Link className="footer-wordmark" href="/" aria-label="Autumn Glamour Magazine home">
-            <Image src="/autumn-logo.png" alt="Autumn Glamour Magazine" width={768} height={768} />
+            <Image
+              src={logo.imageUrl}
+              alt={logo.altText}
+              width={logo.width}
+              height={logo.height}
+            />
           </Link>
           <p>An international digital publication exploring luxury, fashion, and the creatives shaping modern culture.</p>
         </div>
