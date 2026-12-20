@@ -1,5 +1,6 @@
 import "server-only";
 
+import localPosts from "../../data/posts.json";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type Post = {
@@ -86,14 +87,24 @@ export async function getAllPosts(): Promise<Post[]> {
 }
 
 export async function getPublishedPosts(): Promise<Post[]> {
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("posts")
-    .select("*")
-    .eq("published", true)
-    .order("published_at", { ascending: false });
-  if (error) throwPostError(error);
-  return data.map(toPost);
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("posts")
+      .select("*")
+      .eq("published", true)
+      .order("published_at", { ascending: false });
+    if (error) throwPostError(error);
+    return data.map(toPost);
+  } catch (error) {
+    const isNetworkFailure =
+      error instanceof TypeError ||
+      (error instanceof Error && /fetch failed|network error|aborted|temporarily unavailable/i.test(error.message));
+    if (!isNetworkFailure) throw error;
+    return (localPosts as Post[])
+      .filter((post) => post.published)
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  }
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | undefined> {

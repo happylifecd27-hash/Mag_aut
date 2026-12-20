@@ -98,6 +98,9 @@ button { color: inherit; }
 .partner-card { position: relative; width: clamp(220px, 22vw, 280px); aspect-ratio: 4 / 3; margin: 0; overflow: hidden; }
 .partner-card img { object-fit: cover; transition: transform .7s ease; }
 .partner-card:hover img { transform: scale(1.025); }
+.partner-card-logo { background: #fff; }
+.partner-card-logo img { object-fit: contain; }
+.partner-card-photo img { object-position: center 38%; }
 .partner-card-red { background: #a20d16; }
 .partner-card-dark { background: #080e32; }
 @keyframes partner-scroll {

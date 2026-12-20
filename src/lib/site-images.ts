@@ -56,28 +56,39 @@ function toSiteImageError(error: { code?: string; message: string }): Error {
 }
 
 export const getSiteImageSettings = cache(async function getSiteImageSettings(): Promise<SiteImageSettings> {
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("site_images")
-    .select("key, image_url, alt_text, storage_path");
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("site_images")
+      .select("key, image_url, alt_text, storage_path");
 
-  if (error) {
-    if (isMissingSiteImagesTable(error)) {
-      return {
-        images: siteImageSlots.map((slot) => toSiteImage(slot)),
-        configured: false,
-      };
+    if (error) {
+      if (isMissingSiteImagesTable(error)) {
+        return {
+          images: siteImageSlots.map((slot) => toSiteImage(slot)),
+          configured: false,
+        };
+      }
+      throw toSiteImageError(error);
     }
-    throw toSiteImageError(error);
-  }
 
-  const rows = new Map(
-    (data as SiteImageRow[]).filter((row) => isSiteImageKey(row.key)).map((row) => [row.key, row]),
-  );
-  return {
-    images: siteImageSlots.map((slot) => toSiteImage(slot, rows.get(slot.key))),
-    configured: true,
-  };
+    const rows = new Map(
+      (data as SiteImageRow[]).filter((row) => isSiteImageKey(row.key)).map((row) => [row.key, row]),
+    );
+    return {
+      images: siteImageSlots.map((slot) => toSiteImage(slot, rows.get(slot.key))),
+      configured: true,
+    };
+  } catch (error) {
+    const isNetworkFailure =
+      error instanceof TypeError ||
+      (error instanceof Error && /fetch failed|network error|aborted|temporarily unavailable/i.test(error.message));
+    if (!isNetworkFailure) throw error;
+    return {
+      images: siteImageSlots.map((slot) => toSiteImage(slot)),
+      configured: false,
+    };
+  }
 });
 
 export async function getSiteImage(key: SiteImageKey): Promise<SiteImage> {

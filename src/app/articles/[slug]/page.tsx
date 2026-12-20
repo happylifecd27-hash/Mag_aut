@@ -72,7 +72,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </header>
         {post.imageUrl && (
           <div className="article-cover">
-            <Image src={post.imageUrl} alt={post.imageAlt} fill fetchPriority="high" sizes="100vw" />
+            <Image src={post.imageUrl} alt={post.imageAlt} fill unoptimized={post.imageUrl.startsWith("http")} fetchPriority="high" sizes="100vw" />
           </div>
         )}
         <article className="article-body">

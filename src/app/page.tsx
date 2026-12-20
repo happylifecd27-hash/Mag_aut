@@ -7,6 +7,14 @@ import { SiteHeader } from "@/components/site-header";
 
 export const dynamic = "force-dynamic";
 
+const partners = [
+  { name: "Emirates Fashion Week", image: "/emirates-fashion-week.png", style: "partner-card-red" },
+  { name: "World Art Fashion Week Dubai", image: "/world-art-fashion-week-dubai.png", style: "partner-card-dark" },
+  { name: "Milan Fashion Days", image: "/milan-fashion-days.jpeg", style: "partner-card-logo" },
+  { name: "Paris Fashion Days", image: "/paris-fashion-days.jpeg", style: "partner-card-logo" },
+  { name: "Pava Rutti — Mabe Nde Zero", image: "/pava-rutti-mabe-nde-zero.jpeg", style: "partner-card-photo" },
+];
+
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric" })
     .format(new Date(`${date}T12:00:00`));
@@ -36,6 +44,7 @@ export default async function Home() {
               alt={homeLogo.altText}
               width={homeLogo.width}
               height={homeLogo.height}
+              loading="eager"
               fetchPriority="high"
               sizes="(max-width: 760px) 94vw, 76vw"
             />
@@ -50,7 +59,7 @@ export default async function Home() {
         {lead && (
           <section className="cover-feature" aria-label="Featured story">
             <Link className="cover-feature-image" href={`/articles/${lead.slug}`} aria-label={`Read ${lead.title}`}>
-              <Image src={lead.imageUrl} alt={lead.imageAlt} fill fetchPriority="high" sizes="(max-width: 760px) 100vw, 52vw" />
+              <Image src={lead.imageUrl} alt={lead.imageAlt} fill unoptimized={lead.imageUrl.startsWith("http")} fetchPriority="high" sizes="(max-width: 760px) 100vw, 52vw" />
               <span className="cover-feature-index">THE EDITORIAL COVER</span>
             </Link>
             <div className="cover-feature-copy">
@@ -77,7 +86,7 @@ export default async function Home() {
               {stories.map((post, index) => (
                 <article className="story-card" key={post.id}>
                   <Link className="story-card-image" href={`/articles/${post.slug}`}>
-                    <Image src={post.imageUrl} alt={post.imageAlt} fill sizes="(max-width: 760px) 100vw, 33vw" />
+                    <Image src={post.imageUrl} alt={post.imageAlt} fill unoptimized={post.imageUrl.startsWith("http")} sizes="(max-width: 760px) 100vw, 33vw" />
                     <span className="image-number">{String(index + 1).padStart(2, "0")}</span>
                   </Link>
                   <p className="story-meta">{post.category} <span>·</span> {formatDate(post.publishedAt)}</p>
@@ -107,6 +116,7 @@ export default async function Home() {
               src={castingImage.imageUrl}
               alt={castingImage.altText}
               fill
+              unoptimized={castingImage.imageUrl.startsWith("http")}
               sizes="(max-width: 760px) 100vw, 48vw"
             />
             <span>DUBAI · PARIS · EVERYWHERE</span>
@@ -125,22 +135,16 @@ export default async function Home() {
             <div className="partner-track">
               {[0, 1].map((copy) => (
                 <div className="partner-set" key={copy} aria-hidden={copy === 1}>
-                  <figure className="partner-card partner-card-red">
-                    <Image
-                      src="/emirates-fashion-week.png"
-                      alt={copy === 0 ? "Emirates Fashion Week" : ""}
-                      fill
-                      sizes="(max-width: 650px) 240px, 280px"
-                    />
-                  </figure>
-                  <figure className="partner-card partner-card-dark">
-                    <Image
-                      src="/world-art-fashion-week-dubai.png"
-                      alt={copy === 0 ? "World Art Fashion Week Dubai" : ""}
-                      fill
-                      sizes="(max-width: 650px) 240px, 280px"
-                    />
-                  </figure>
+                  {partners.map((partner) => (
+                    <figure className={`partner-card ${partner.style ?? ""}`} key={partner.name}>
+                      <Image
+                        src={partner.image}
+                        alt={copy === 0 ? partner.name : ""}
+                        fill
+                        sizes="(max-width: 650px) 240px, 280px"
+                      />
+                    </figure>
+                  ))}
                 </div>
               ))}
             </div>
