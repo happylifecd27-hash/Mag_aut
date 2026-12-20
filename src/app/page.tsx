@@ -113,6 +113,40 @@ export default async function Home() {
           </div>
         </section>
 
+        <section className="partners-section section-wrap" aria-labelledby="partners-title">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">OUR PARTNERS</p>
+              <h2 id="partners-title">Creative <em>partners.</em></h2>
+            </div>
+            <p className="section-intro">Connected to the fashion,<br />art and culture communities.</p>
+          </div>
+          <div className="partner-marquee">
+            <div className="partner-track">
+              {[0, 1].map((copy) => (
+                <div className="partner-set" key={copy} aria-hidden={copy === 1}>
+                  <figure className="partner-card partner-card-red">
+                    <Image
+                      src="/emirates-fashion-week.png"
+                      alt={copy === 0 ? "Emirates Fashion Week" : ""}
+                      fill
+                      sizes="(max-width: 650px) 240px, 280px"
+                    />
+                  </figure>
+                  <figure className="partner-card partner-card-dark">
+                    <Image
+                      src="/world-art-fashion-week-dubai.png"
+                      alt={copy === 0 ? "World Art Fashion Week Dubai" : ""}
+                      fill
+                      sizes="(max-width: 650px) 240px, 280px"
+                    />
+                  </figure>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="collaboration-section section-wrap" id="collaborate">
           <div className="section-heading">
             <div>

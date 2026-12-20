@@ -81,8 +81,8 @@ export function StudioSiteImageManager({
       </p>
       {!configured && (
         <p className="form-notice" role="alert">
-          Enable site image settings by running <code>supabase/setup.sql</code> in the
-          Supabase SQL Editor before saving changes.
+          Réglez les visuels fixes en exécutant <code>supabase/setup.sql</code> dans l’éditeur
+          SQL Supabase, puis rechargez la page avant d’enregistrer.
         </p>
       )}
       <div className="studio-site-image-grid">

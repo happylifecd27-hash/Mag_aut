@@ -90,6 +90,20 @@ button { color: inherit; }
 .casting-image { position: relative; min-height: 460px; overflow: hidden; background: #767d8d; }
 .casting-image img { object-fit: cover; object-position: center 35%; }
 .casting-image span { position: absolute; right: 20px; bottom: 18px; color: white; font-size: 8px; letter-spacing: .14em; text-shadow: 0 1px 5px rgb(0 0 0 / 65%); }
+.partners-section { padding-top: 115px; padding-bottom: 115px; overflow: hidden; }
+.partner-marquee { width: 100%; overflow: hidden; }
+.partner-track { display: flex; width: max-content; animation: partner-scroll 20s linear infinite; }
+.partner-track:hover { animation-play-state: paused; }
+.partner-set { display: flex; flex: none; gap: 20px; padding-right: 20px; }
+.partner-card { position: relative; width: clamp(220px, 22vw, 280px); aspect-ratio: 4 / 3; margin: 0; overflow: hidden; }
+.partner-card img { object-fit: cover; transition: transform .7s ease; }
+.partner-card:hover img { transform: scale(1.025); }
+.partner-card-red { background: #a20d16; }
+.partner-card-dark { background: #080e32; }
+@keyframes partner-scroll {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 .collaboration-section { padding-top: 120px; padding-bottom: 115px; }
 .collaboration-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 35px; border-top: 1px solid var(--line); }
 .collaboration-grid article { min-height: 195px; padding: 23px 28px 20px 0; }
@@ -343,6 +357,29 @@ button { color: inherit; }
 .studio-site-image-item > .field-hint { margin: -8px 0 0; line-height: 1.5; }
 .studio-site-image-preview { display: grid; min-height: 130px; max-height: 180px; place-items: center; overflow: hidden; background: white; }
 .studio-site-image-preview img { display: block; width: auto; max-width: 100%; height: auto; max-height: 180px; object-fit: contain; }
+.studio-site-image-item label {
+  display: grid;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.studio-site-image-item label input:not([type="file"]) {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 13px;
+  border: 1px solid #d5d0c5;
+  border-radius: 0;
+  outline: none;
+  background: #fcfbf8;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.studio-site-image-item label input:not([type="file"]):focus {
+  border-color: var(--rust);
+}
 .studio-site-image-item .upload-field { font-weight: 400; }
 .studio-site-image-item .button { align-self: start; width: 100%; min-width: 0; }
 
@@ -399,6 +436,9 @@ button { color: inherit; }
   .casting-copy { padding: 55px 7vw 49px; }
   .casting-copy h2 { font-size: clamp(42px, 12vw, 52px); line-height: 1.02; }
   .casting-image { min-height: 360px; }
+  .partners-section { padding-top: 78px; padding-bottom: 78px; }
+  .partner-set { gap: 12px; padding-right: 12px; }
+  .partner-card { width: 240px; }
   .collaboration-section { padding-top: 78px; padding-bottom: 75px; }
   .collaboration-grid { grid-template-columns: 1fr; }
   .collaboration-grid article { min-height: 0; padding: 20px 0 22px; }

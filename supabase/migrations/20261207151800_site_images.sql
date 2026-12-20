@@ -14,6 +14,17 @@ create table if not exists public.site_images (
   updated_at timestamptz not null default now()
 );
 
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
 drop trigger if exists site_images_set_updated_at on public.site_images;
 create trigger site_images_set_updated_at
 before update on public.site_images
